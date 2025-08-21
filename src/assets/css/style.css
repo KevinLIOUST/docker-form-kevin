@@ -19,7 +19,7 @@ body {
 }
 
 .div-formulaire {
-  width: 30%;
+  width: 60%;
   height: auto;
   display: grid;
   grid-template-columns: 1fr;
@@ -34,28 +34,10 @@ body {
 }
 
 .taille-input-form {
-  width: 60%;
+  width: 85%;
 }
 
 .taille-textarea {
-  width: 75%;
-  height: 3rem;
+  width: 85%;
+  height: 20rem;
 }
-
-/* .div-article {
-  display: block;
-  background-color: thistle;
-  margin: 2rem;
-  border-radius: 8px;
-} */
-
-/* .div-article-details {
-  display: block;
-  justify-self: center;
-  justify-content: center;
-  width: 35%;
-  height: auto;
-  background-color: thistle;
-  margin: 2rem;
-  border-radius: 8px;
-} */

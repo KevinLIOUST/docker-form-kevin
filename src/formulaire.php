@@ -1,5 +1,5 @@
 <?php
-var_dump($_POST);
+// var_dump($_POST);
 
 // On lance uniquement quand il y a un formulaire validé via la méthode POST
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $regNom = '/^[a-zA-Zàèé\-]+$/';
 
     if (isset($_POST['nom'])) {
+        $nom = $_POST['nom'];
         // On va vérifier si c'est vide
         if (empty($_POST['nom'])) {
             // je crée une erreur dans mon tableau
@@ -21,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     if (isset($_POST['prenom'])) {
+        $prenom = $_POST['prenom'];
         // On va vérifier si c'est vide
         if (empty($_POST['prenom'])) {
             // je crée une erreur dans mon tableau
@@ -31,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     if (isset($_POST['email'])) {
+        $email = $_POST['email'];
         // On va vérifier si c'est vide
         if (empty($_POST['email'])) {
             // je crée une erreur dans mon tableau
@@ -41,19 +44,40 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     if (isset($_POST['genre'])) {
+        $genre = $_POST['genre'];
+    } else {
+        // je crée une erreur dans mon tableau
+        $errors['genre'] = 'Genre obligatoire';
+    }
+
+    if (isset($_POST['selectPays'])) {
+        $selectPays = $_POST['selectPays'];
+    } else {
+        // je crée une erreur dans mon tableau
+        $errors['selectPays'] = 'Pays obligatoire';
+    }
+
+    if (isset($_POST['message'])) {
+        $message = $_POST['message'];
         // On va vérifier si c'est vide
-        if (empty($_POST['genre'])) {
+        if (empty($_POST['message'])) {
             // je crée une erreur dans mon tableau
-            $errors['genre'] = 'Genre obligatoire';
+            $errors['message'] = 'Message obligatoire';
         }
     }
 
-    if (empty($errors)) {
-        header('Location: confirmation.php');
+    if (isset($_POST['cgu'])) {
+        $cgu = $_POST['cgu'];
+    } else {
+        // je crée une erreur dans mon tableau
+        $errors['cgu'] = 'CGU obligatoires';
     }
-    var_dump($errors);
-}
-?>
+
+    if (empty($errors)) {
+        header('Location: confirmation.php?email=' . $_POST['email']);
+    }
+    // var_dump($errors);
+} ?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -121,51 +145,85 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     ? $errors['genre']
                     : '' ?></span></label>
             </div>
-            <div class="d-flex justify-content-center taille-input-form">
-                <input class="mx-3" type="radio" id="homme" name="genre" value="<?= $_POST[
-                    'genre'
-                ] = 'Homme' ?? '' ?>" required>
-                <label for="html">Homme</label>
-            </div>
-            <div class="d-flex justify-content-center taille-input-form">
-                <input class="mx-3" type="radio" id="femme" name="genre" value="<?= $_POST[
-                    'genre'
-                ] = 'Femme' ?? '' ?>" required>
-                <label for="css">Femme</label>
-            </div>
-            <div class="d-flex justify-content-center taille-input-form mb-3">
-                <input class="mx-3" type="radio" id="autre" name="genre" value="<?= $_POST[
-                    'genre'
-                ] = 'Autre' ?? '' ?>" required>
-                <label for="javascript">Autre</label>
+            <div class="taille-input-form">
+                <div class="d-flex justify-content-left">
+                    <input class="mx-3" type="radio" id="homme" name="genre" value="Homme" <?= isset(
+                        $_POST['genre']
+                    ) && $_POST['genre'] == 'Homme'
+                        ? 'checked'
+                        : '' ?> required>
+                    <label for="Homme">Homme</label>
+                </div>
+                <div class="d-flex justify-content-left">
+                    <input class="mx-3" type="radio" id="femme" name="genre" value="Femme"<?= isset(
+                        $_POST['genre']
+                    ) && $_POST['genre'] == 'Femme'
+                        ? 'checked'
+                        : '' ?> required>
+                    <label for="Femme">Femme</label>
+                </div>
+                <div class="d-flex justify-content-left">
+                    <input class="mx-3" type="radio" id="autre" name="genre" value="Autre" <?= isset(
+                        $_POST['genre']
+                    ) && $_POST['genre'] == 'Autre'
+                        ? 'checked'
+                        : '' ?> required>
+                    <label for="Autre">Autre</label>
+                </div>
             </div>
             <div class="d-flex justify-content-left mb-3">
-                <label class="ms-5" for="selectPays">Choix du pays <span class="text-danger">*</span></label>
+                <label class="ms-5" for="selectPays">Choix du pays <span class="text-danger">*</span><span class="text-danger"><?= isset(
+                    $errors['selectPays']
+                )
+                    ? $errors['selectPays']
+                    : '' ?></span></label>
             </div>
             <div>
-                <select class="taille-input-form" name="selectPays" id="selectPays" value="Choisir un Pays" required>
+                <select class="taille-input-form" name="selectPays" id="selectPays" value="<?= $_POST[
+                    'selectPays'
+                ] ?>" required>
                     <option selected disabled>Choisir un Pays</option>
-                    <option value="<?= $_POST['selectPays'] =
-                        'France' ?>">France</option>
-                    <option value="<?= $_POST['selectPays'] =
-                        'Japon' ?>">Japon</option>
-                    <option value="<?= $_POST['selectPays'] =
-                        'Corée du Sud' ?>">Corée du Sud</option>
+                    <option value="France" <?= isset($_POST['selectPays']) &&
+                    $_POST['selectPays'] == 'France'
+                        ? 'selected'
+                        : '' ?>>France</option>
+                    <option value="Japon" <?= isset($_POST['selectPays']) &&
+                    $_POST['selectPays'] == 'Japon'
+                        ? 'selected'
+                        : '' ?>>Japon</option>
+                    <option value="Corée du Sud" <?= isset(
+                        $_POST['selectPays']
+                    ) && $_POST['selectPays'] == 'Corée du Sud'
+                        ? 'selected'
+                        : '' ?>>Corée du Sud</option>
                 </select>
             </div>
             <div class="d-flex justify-content-left mb-3 mt-3">
-                <label class="ms-5" for="message">Message <span class="text-danger">*</span></label>
+                <label class="ms-5" for="message">Message <span class="text-danger">*</span><span class="text-danger"><?= isset(
+                    $errors['message']
+                )
+                    ? $errors['message']
+                    : '' ?></span></label>
             </div>
             <div>
-                <textarea id="message" name="message" rows="10" cols="56" placeholder="Ecrire votre message..."></textarea>
+                <textarea class="taille-textarea" id="message" name="message" placeholder="Ecrire votre message..."><?= $_POST[
+                    'message'
+                ] ?? '' ?></textarea>
             </div>
             <div class="mt-3">
-                <input type="checkbox" id="cgu" name="cgu" value="cgu" required>
-                <label class="ms-2" for="cgu">J'accepte les conditions générales d'utilisation<span class="text-danger">*</span></label>
+                <input type="checkbox" id="cgu" name="cgu" value="cgu"<?= isset(
+                    $_POST['cgu']
+                )
+                    ? 'checked'
+                    : '' ?> required>
+                <label class="ms-2" for="cgu">J'accepte les conditions générales d'utilisation<span class="text-danger">*</span><span class="text-danger"><?= isset(
+                    $errors['cgu']
+                )
+                    ? $errors['cgu']
+                    : '' ?></span></label>
             </div>
             <div>
-                <!-- <button class="btn btn-submit mt-3 mb-3" type="button">S'inscrire</button> -->
-                <input class="btn btn-submit mt-3 mb-3" class type="submit" value="S'inscrire">
+                <input class="btn btn-submit mt-3 mb-3" type="submit" value="S'inscrire">
             </div>
         </form>
     </div>
