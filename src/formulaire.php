@@ -145,8 +145,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     ? $errors['genre']
                     : '' ?></span></label>
             </div>
-            <div class="taille-input-form">
-                <div class="d-flex justify-content-left">
+            <div class="ms-5 taille-input-form">
+                <div class="ms-5 d-flex justify-content-left">
                     <input class="mx-3" type="radio" id="homme" name="genre" value="Homme" <?= isset(
                         $_POST['genre']
                     ) && $_POST['genre'] == 'Homme'
@@ -154,7 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         : '' ?> required>
                     <label for="Homme">Homme</label>
                 </div>
-                <div class="d-flex justify-content-left">
+                <div class="ms-5 d-flex justify-content-left">
                     <input class="mx-3" type="radio" id="femme" name="genre" value="Femme"<?= isset(
                         $_POST['genre']
                     ) && $_POST['genre'] == 'Femme'
@@ -162,7 +162,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         : '' ?> required>
                     <label for="Femme">Femme</label>
                 </div>
-                <div class="d-flex justify-content-left">
+                <div class="ms-5 d-flex justify-content-left">
                     <input class="mx-3" type="radio" id="autre" name="genre" value="Autre" <?= isset(
                         $_POST['genre']
                     ) && $_POST['genre'] == 'Autre'
